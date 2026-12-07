@@ -1,0 +1,4 @@
+mass_kg,max_thrust_N,peak_altitude_m,overshoot_percent,settling_time_s,error_at_10s_m
+0.96,18.835,2.0392,1.960,0.934,0.0250
+1.20,23.544,2.0117,0.586,0.957,0.0075
+1.44,28.253,1.9900,0.000,0.996,0.0100
