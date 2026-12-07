@@ -1,0 +1,57 @@
+run_simulation
+
+AUTONOMOUS DRONE ALTITUDE CONTROL - SIMULATION SUMMARY
+Nominal mass = 1.20 kg, c = 0.20 N*s/m, g = 9.81 m/s^2
+Controller gains: Kp = 80.00, Ki = 4.50, Kd = 20.00
+Nominal hover thrust = m*g = 11.772 N
+Nominal maximum thrust = 2*m*g = 23.544 N
+
+Nominal characteristic polynomial coefficients: 1.200 20.200 80.000 4.500
+Routh check: (c+Kd)*Kp = 1616.000; m*Ki = 5.400
+Result: all Routh-Hurwitz conditions are satisfied (stable linear closed loop).
+Nominal closed-loop poles (unsaturated model):
+  -10.5449
+   -6.2314
+   -0.0571
+
+
+NOMINAL 2 m STEP RESPONSE (10 s simulation)
+Peak altitude: 2.0117 m at t = 1.941 s
+Overshoot: 0.586 % of the 2 m command
+Settling time (2% band, +/- 0.040 m): 0.957 s
+Absolute tracking error at 10 s: 0.0075 m
+Maximum applied thrust: 23.544 N (limit 23.544 N)
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image,
+export again.] 
+
+WIND GUST TEST: d(t) = -1.5 N from 3 s to 4 s
+Maximum altitude deviation from the no-wind trajectory, 3-6 s: 0.0182 m
+Maximum absolute tracking error over 3-6 s: 0.0111 m
+Absolute tracking error at 10 s: 0.0082 m
+
+COMMAND CHANGE TEST: 2 m to 2.5 m at t = 4 s
+Peak after command change: 2.5146 m; overshoot relative to 0.5 m step: 2.911 %
+Time after the change to stay within +/- 0.050 m of 2.5 m: 0.506 s
+Absolute error at 10 s: 0.0114 m
+
+MASS UNCERTAINTY TEST (same PID gains, 2 m command)
+Mass (kg) | Max thrust (N) | Peak z (m) | Overshoot (%) | Settling (s) | Error at 10 s (m)
+    0.96 |        18.835 |     2.0392 |         1.960 |        0.934 |           0.0250
+    1.20 |        23.544 |     2.0117 |         0.586 |        0.957 |           0.0075
+    1.44 |        28.253 |     1.9900 |         0.000 |        0.996 |           0.0100
+
+PERSISTENT WIND TEST: d = -1.5 N after t = 3 s
+Mass (kg) | Max |z-2| after wind (m) | Error at 10 s (m) | Thrust at 10 s (N)
+    0.96 |                    0.0373 |           0.0121 |            10.918
+    1.20 |                    0.0111 |           0.0055 |            13.272
+    1.44 |                    0.0325 |           0.0230 |            15.627
+
+THRUST SATURATION STRESS TEST: command 2 -> 5 m at 3 s, then 2 m at 5 s
+Maximum altitude during high-command interval: 5.1551 m
+Upper-thrust saturation time over full simulation: 1.488 s
+Upper-thrust saturation time from 3 s to 5 s: 0.568 s
+Time after return to 2 m to stay inside +/-0.04 m: 1.404 s
+
+SIMULATION FINISHED. Six figures have been generated.
+Note: stability proof applies to the unsaturated linear model; saturation cases are nonlinear.
+diary off
